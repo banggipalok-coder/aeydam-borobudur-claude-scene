@@ -1,6 +1,6 @@
 // bahan.js — material bersama: batu lapuk, daun berangin, rumput, dan kabut udara.
 import * as T from './lib/three.module.js';
-export const U = { waktu: { value: 0 }, derau: { value: null } };
+export const U = { waktu: { value: 0 }, derau: { value: null }, abu: { value: 0 }, bukit: { value: 0 } };
 export const KABUT = new T.Color('#a9c9e6');
 
 // Kabut eksponensial + makin tipis ke atas -> gunung jauh tampak berlapis, bukan ditutup putih.
@@ -18,11 +18,11 @@ const POS_DUNIA = `#ifdef USE_INSTANCING
 export function batu(t, { lumut = 1, uv = .25, normal = 1.2, rough = .92 } = {}) {
   const m = new T.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, normalScale: new T.Vector2(normal, normal), roughness: rough, vertexColors: true });
   m.onBeforeCompile = s => {
-    s.uniforms.uN = U.derau;
+    s.uniforms.uN = U.derau; s.uniforms.uAbu = U.abu;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vWN;')
       .replace('#include <fog_vertex>', `#include <fog_vertex>\n${POS_DUNIA}\nvW = wP0.xyz; vec3 oN = objectNormal;\n#ifdef USE_INSTANCING\n oN = mat3(instanceMatrix)*oN;\n#endif\nvWN = normalize(mat3(modelMatrix)*oN);`);
     if (uv !== 1) s.vertexShader = s.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>\n#ifdef USE_MAP\nvMapUv *= ${uv.toFixed(4)};\n#endif\n#ifdef USE_NORMALMAP\nvNormalMapUv *= ${uv.toFixed(4)};\n#endif`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vWN; uniform sampler2D uN;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vWN; uniform sampler2D uN; uniform float uAbu;')
       .replace('#include <color_fragment>', `#include <color_fragment>
       { float jk = length(vW - cameraPosition); diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(map, vMapUv, 4.5).rgb*vColor*1.05, .72*smoothstep(12.,55.,jk));   // dari jauh pola balok melebur, siluet teras yang bicara
         vec2 q = abs(vWN.y) > .6 ? vW.xz : vec2(vW.x + vW.z, vW.y);
@@ -31,7 +31,8 @@ export function batu(t, { lumut = 1, uv = .25, normal = 1.2, rough = .92 } = {})
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.16,1.0,.78), smoothstep(.45,.75,b)*.7);  // bercak hangat
         if (vWN.y < .5) diffuseColor.rgb *= 1. - .42*smoothstep(.52,.72,c);          // aliran air hujan
         float l = smoothstep(.56,.74, a*.55 + b*.45 + (vWN.y>.5 ? .07 : -.03) + (vColor.r<.8 ? .09 : 0.));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.115,.15,.035)*(.6+b), l*${(.62 * lumut).toFixed(2)}); }`);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.115,.15,.035)*(.6+b), l*${(.62 * lumut).toFixed(2)});
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.27,.26,.255)*(.8+.4*b), uAbu*smoothstep(-.1,.75, vWN.y + (a-.5)*.6)*.9); }`)   // abu vulkanik mengendap di sisi atas;
   };
   m.customProgramCacheKey = () => `batu|${uv}|${lumut}`;   // WAJIB: tanpa ini three.js memakai ulang shader material lain
   return m;

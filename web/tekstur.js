@@ -21,7 +21,7 @@ function batuSusun(foto, { S = 1024, baris = 14, kolom = 7, seed = 1, celah = 2.
   const R = acak(seed), [c, x] = kanvas(S, S), H = new Float32Array(S * S), hb = S / baris; x.fillStyle = '#2a2722'; x.fillRect(0, 0, S, S);
   const petak = [];
   for (let b = 0; b < baris; b++) {
-    let xs = [], u = (b % 2) * .5 + R() * .12; for (let k = 0; k < kolom; k++) xs.push((k + u + (R() - .5) * acakLebar) * S / kolom);
+    let xs = [], u = kolom < 2 ? 0 : (b % 2) * .5 + R() * .12; for (let k = 0; k < kolom; k++) xs.push((k + u + (R() - .5) * acakLebar) * S / kolom);
     for (let k = 0; k < kolom; k++) { const a = xs[k], z = k + 1 < kolom ? xs[k + 1] : xs[0] + S; petak.push([a, b * hb, z - a, hb]); }
   }
   for (const [px, py, w, h] of petak) {
@@ -103,9 +103,10 @@ function rerata(foto, S = 1024, k = .5) { // foto tanah -> peta detail abu di se
 function kepul() { const S = 256, [c, x] = kanvas(S, S), d = x.createImageData(S, S); for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const u = i / S * 2 - 1, v = j / S * 2 - 1, n = fbm(i / 40, j / 40, 5), r = Math.hypot(u, v) + (n - .5) * .75, a = klem((.82 - r) * 2.1); const s = klem(.86 + (n - .5) * .5 - v * .2); d.data.set([255 * s, 255 * s, 255 * s, 255 * a * a * (3 - 2 * a)], (j * S + i) * 4); } x.putImageData(d, 0, 0); return tex(c, true, false); }
 
 export async function buatTekstur() {
+  try { const f = new FontFace('Anton', `url(${window.GAMBAR?.Anton || 'font/Anton-Regular.ttf'})`); document.fonts.add(await f.load()); } catch (e) { console.log('font Anton tidak termuat, memakai cadangan'); }
   const [lumut, rumput] = await Promise.all(['mossy_rock', 'leafy_grass'].map(n => muatGambar(window.GAMBAR?.[n] || `tex/${n}.jpg`)));
   return {
-    batu: batuSusun(lumut, { seed: 3 }), ubin: batuSusun(lumut, { seed: 9, baris: 7, kolom: 5, celah: 5, warna: [176, 168, 152], kontras: .42, acakLebar: .5 }), relief: relief(lumut),
+    batu: batuSusun(lumut, { seed: 3 }), ubin: batuSusun(lumut, { seed: 9, baris: 7, kolom: 5, celah: 5, warna: [176, 168, 152], kontras: .42, acakLebar: .5 }), balok: batuSusun(lumut, { S: 256, seed: 5, baris: 1, kolom: 1, celah: 7, warna: [186, 178, 164], kontras: .5, acakLebar: 0 }), relief: relief(lumut),
     daunLebar: daun(11, R => [72 + R() * 26, 62 + R() * 16, 30 + R() * 14]), daunGelap: daun(23, R => [92 + R() * 26, 48 + R() * 14, 24 + R() * 11]), pelepah: pelepah(), kulit: kulit(), derau: derau(), detail: rerata(rumput), kepul: kepul(),
   };
 }

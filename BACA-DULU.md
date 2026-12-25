@@ -1,30 +1,21 @@
-# Scene Borobudur — three.js r160 (0,0–22,3 dtk VO, 670 frame, 1080x1920, 30 fps)
+# Borobudur full — three.js r160 (68 dtk = VO 66,27 dtk + penutup, 2040 frame, 1080x1920, 30 fps)
 
 ## Menjalankan
-- Pratinjau tanpa instal: buka `borobudur-satu-file.html` di Chrome pada komputer ber-GPU.
-- Uji cepat: `npm install && npm run uji` -> folder `uji/`. Set `CHROME=/path/chrome` bila Chrome tidak terdeteksi.
-- Render penuh: `npm run render && bash gabung.sh` -> `borobudur.mp4` (VO `suara.wav` + subtitle Anton 64).
-- GitHub Actions: salin isi folder ini ke repo, jalankan workflow `render-borobudur-scene` (14 job x 48 frame, lalu digabung otomatis).
-- Cepat/ringan: `CEPAT=1` (MSAA 2, bayangan 2048), `VW=720`, `RESUME=1`. Punya GPU: `GPU=1`.
+- GitHub Actions: salin isi folder ke repo, jalankan `render-borobudur-scene` (20 job x 102 frame, lalu digabung otomatis jadi `borobudur.mp4`).
+- Lokal: `npm install && npm run render && bash gabung.sh`. Lanjut setelah terputus: `RESUME=1`. Uji ringan: `npm run uji`.
+- Pratinjau: buka `borobudur-satu-file.html` di Chrome pada komputer ber-GPU.
+- Musik/SFX: campur dengan `mix.py` Anda, lalu `SUARA=mix.wav bash gabung.sh`. Bawaan: hanya VO (`suara.wav`).
+- `npm run periksa` (tanpa render, beberapa detik): geser telapak, kaki di bawah lantai, kepala/kaki keluar frame, subtitle menimpa wajah/torso. Jalankan setiap habis mengubah kamera atau animasi.
+  "Raffles, low angle" memang dilaporkan: kaki dan badan bawahnya tertutup meja, subtitle jatuh di meja.
 
-## Isi web/
-| File | Isi |
-|---|---|
-| `dunia.js` | tanah, sawah, gunung, pohon, kelapa, rumput, plaza, umbul-umbul |
-| `candi.js` | teras, relief, langkan + arca, tangga, stupa berlubang, stupa induk |
-| `karakter.js` | rig 2D parametrik: wajah, IK lengan/kaki, kostum, bayangan |
-| `animasi.js` | pose dan ekspresi per detik, dikunci ke kata VO |
-| `kamera.js` | 7 shot: posisi, target, fov, roll |
-| `langit.js` | langit, awan volumetrik, matahari, bayangan |
-| `efek.js` | daun, debu, abu, asap kawah, burung |
-| `pasca.js` | AO, bloom, DOF, tonemap, grading |
-| `bahan.js`, `tekstur.js`, `util.js` | material, tekstur prosedural, alat geometri |
+## Yang berubah dari paket pertama
+- Babak 1 (0–19,41 dtk): pose dan urutan shot sama; waktunya dipetakan per kata ke VO final (`PETA` di `animasi.js`). Kamera hook, close-up, aerial, dan crane disetel ulang; Gunung lebih tinggi dan digeser ke tengah.
+- Babak 2 (19,41–68 dtk): `babak2()` dan `duniaPada()` di `animasi.js`, `SHOT2` di `kamera.js`. Waktu di sana = detik VO final.
+- File baru: `web/properti.js` (tenda, meja peta, penebangan, galian, tembok + derek pemugaran, spanduk). `web/font/` untuk teks di papan dan spanduk. `periksa.mjs`.
+- Tokoh baru di `karakter.js`: raffles, cornelius, pekerja (6 varian), pemugar; kelas `Kerumunan` untuk 200 pekerja.
+- Gundukan ada di `dunia.js` (`tinggiBukit`, `buatBukit`); 0 = candi terbuka, 1 = terkubur.
 
-Antarmuka sama dengan pipeline lama: `window.ready`, `window.renderFrame(f)`, canvas `#c`.
+## Library dan aset
+three.js r160 (MIT, sudah di `web/lib`), font Anton (OFL), foto `mossy_rock` dan `leafy_grass` (Poly Haven, CC0). Semuanya sudah ada di paket pertama; tidak ada unduhan aset baru. npm hanya memasang `playwright-core` (render) dan `esbuild` (opsional, untuk membuat ulang versi satu file).
 
-## Mengubah
-- Ekspresi: `wajah([[detik, 'nama', durasi], ...], t)` di `animasi.js`. Nama: tenang, senang, girang, kaget, takjub, curiga, bangga, sedih, serius, bicara.
-- Kamera: angka di `SHOT` (`kamera.js`). Warna dan kontras: `gabung` dan `PAJANAN` di `pasca.js`. Arah matahari: `ARAH_MATAHARI` di `langit.js`.
-- Material baru dengan `onBeforeCompile` WAJIB punya `customProgramCacheKey` sendiri; tanpa itu three.js diam-diam memakai shader material lain.
-
-Aset: `mossy_rock`, `leafy_grass` (Poly Haven, CC0), three.js (MIT), Anton (OFL).
+Catatan kode: material baru dengan `onBeforeCompile` wajib punya `customProgramCacheKey` sendiri. Jangan menaruh komentar `//` di tengah baris panjang.

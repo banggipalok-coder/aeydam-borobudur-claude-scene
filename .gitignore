@@ -1,6 +1,4 @@
-node_modules/
+suara.wav
+mix.wav
 frames/
-uji/
-*.mp4
-mix*.wav
-voice*.wav
+node_modules/
