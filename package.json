@@ -1,0 +1,1 @@
+{ "name": "borobudur-scene", "private": true, "type": "module", "scripts": { "uji": "VW=540 node render.mjs uji 20,110,250,360,480,560,660", "render": "node render.mjs frames 0-669" }, "devDependencies": { "esbuild": "^0.25.0" }, "dependencies": { "playwright-core": "^1.50.0" } }

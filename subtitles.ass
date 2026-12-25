@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Aeydam,Anton,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:00:00.44,Aeydam,,0,0,0,,{\c&H00FFFF&}Candi{\c&HFFFFFF&} Buddha terbesar
+Dialogue: 0,0:00:00.44,0:00:00.89,Aeydam,,0,0,0,,Candi {\c&H00FFFF&}Buddha{\c&HFFFFFF&} terbesar
+Dialogue: 0,0:00:00.89,0:00:01.55,Aeydam,,0,0,0,,Candi Buddha {\c&H00FFFF&}terbesar{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.55,0:00:01.77,Aeydam,,0,0,0,,{\c&H00FFFF&}di{\c&HFFFFFF&} dunia pernah
+Dialogue: 0,0:00:01.77,0:00:02.21,Aeydam,,0,0,0,,di {\c&H00FFFF&}dunia{\c&HFFFFFF&} pernah
+Dialogue: 0,0:00:02.21,0:00:02.66,Aeydam,,0,0,0,,di dunia {\c&H00FFFF&}pernah{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.66,0:00:03.10,Aeydam,,0,0,0,,{\c&H00FFFF&}hilang,{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.43,0:00:04.04,Aeydam,,0,0,0,,{\c&H00FFFF&}terkubur{\c&HFFFFFF&} di bawah
+Dialogue: 0,0:00:04.04,0:00:04.24,Aeydam,,0,0,0,,terkubur {\c&H00FFFF&}di{\c&HFFFFFF&} bawah
+Dialogue: 0,0:00:04.24,0:00:04.64,Aeydam,,0,0,0,,terkubur di {\c&H00FFFF&}bawah{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.64,0:00:05.05,Aeydam,,0,0,0,,{\c&H00FFFF&}sebuah{\c&HFFFFFF&} bukit.
+Dialogue: 0,0:00:05.05,0:00:05.45,Aeydam,,0,0,0,,sebuah {\c&H00FFFF&}bukit.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.21,0:00:06.78,Aeydam,,0,0,0,,{\c&H00FFFF&}Borobudur{\c&HFFFFFF&} dibangun sekitar
+Dialogue: 0,0:00:06.78,0:00:07.20,Aeydam,,0,0,0,,Borobudur {\c&H00FFFF&}dibangun{\c&HFFFFFF&} sekitar
+Dialogue: 0,0:00:07.20,0:00:07.63,Aeydam,,0,0,0,,Borobudur dibangun {\c&H00FFFF&}sekitar{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.63,0:00:08.05,Aeydam,,0,0,0,,{\c&H00FFFF&}seribu{\c&HFFFFFF&} dua ratus
+Dialogue: 0,0:00:08.05,0:00:08.19,Aeydam,,0,0,0,,seribu {\c&H00FFFF&}dua{\c&HFFFFFF&} ratus
+Dialogue: 0,0:00:08.19,0:00:08.48,Aeydam,,0,0,0,,seribu dua {\c&H00FFFF&}ratus{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.48,0:00:08.76,Aeydam,,0,0,0,,{\c&H00FFFF&}tahun{\c&HFFFFFF&} lalu di
+Dialogue: 0,0:00:08.76,0:00:09.04,Aeydam,,0,0,0,,tahun {\c&H00FFFF&}lalu{\c&HFFFFFF&} di
+Dialogue: 0,0:00:09.04,0:00:09.18,Aeydam,,0,0,0,,tahun lalu {\c&H00FFFF&}di{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.18,0:00:09.47,Aeydam,,0,0,0,,{\c&H00FFFF&}Jawa{\c&HFFFFFF&} Tengah,
+Dialogue: 0,0:00:09.47,0:00:09.75,Aeydam,,0,0,0,,Jawa {\c&H00FFFF&}Tengah,{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.10,0:00:10.43,Aeydam,,0,0,0,,{\c&H00FFFF&}dari{\c&HFFFFFF&} dua juta
+Dialogue: 0,0:00:10.43,0:00:10.60,Aeydam,,0,0,0,,dari {\c&H00FFFF&}dua{\c&HFFFFFF&} juta
+Dialogue: 0,0:00:10.60,0:00:10.93,Aeydam,,0,0,0,,dari dua {\c&H00FFFF&}juta{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.93,0:00:11.26,Aeydam,,0,0,0,,{\c&H00FFFF&}balok{\c&HFFFFFF&} batu,
+Dialogue: 0,0:00:11.26,0:00:11.60,Aeydam,,0,0,0,,balok {\c&H00FFFF&}batu,{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.90,0:00:12.39,Aeydam,,0,0,0,,{\c&H00FFFF&}disusun{\c&HFFFFFF&} tanpa semen
+Dialogue: 0,0:00:12.39,0:00:12.72,Aeydam,,0,0,0,,disusun {\c&H00FFFF&}tanpa{\c&HFFFFFF&} semen
+Dialogue: 0,0:00:12.72,0:00:13.05,Aeydam,,0,0,0,,disusun tanpa {\c&H00FFFF&}semen{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.05,0:00:13.38,Aeydam,,0,0,0,,{\c&H00FFFF&}sama{\c&HFFFFFF&} sekali.
+Dialogue: 0,0:00:13.38,0:00:13.87,Aeydam,,0,0,0,,sama {\c&H00FFFF&}sekali.{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.53,0:00:15.04,Aeydam,,0,0,0,,{\c&H00FFFF&}Selama{\c&HFFFFFF&} berabad-abad orang
+Dialogue: 0,0:00:15.04,0:00:15.89,Aeydam,,0,0,0,,Selama {\c&H00FFFF&}berabad-abad{\c&HFFFFFF&} orang
+Dialogue: 0,0:00:15.89,0:00:16.23,Aeydam,,0,0,0,,Selama berabad-abad {\c&H00FFFF&}orang{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.23,0:00:16.40,Aeydam,,0,0,0,,{\c&H00FFFF&}naik{\c&HFFFFFF&} ke puncaknya
+Dialogue: 0,0:00:16.40,0:00:16.57,Aeydam,,0,0,0,,naik {\c&H00FFFF&}ke{\c&HFFFFFF&} puncaknya
+Dialogue: 0,0:00:16.57,0:00:17.08,Aeydam,,0,0,0,,naik ke {\c&H00FFFF&}puncaknya{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.08,0:00:17.77,Aeydam,,0,0,0,,{\c&H00FFFF&}melewati{\c&HFFFFFF&} ribuan panel
+Dialogue: 0,0:00:17.77,0:00:18.11,Aeydam,,0,0,0,,melewati {\c&H00FFFF&}ribuan{\c&HFFFFFF&} panel
+Dialogue: 0,0:00:18.11,0:00:18.45,Aeydam,,0,0,0,,melewati ribuan {\c&H00FFFF&}panel{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.45,0:00:18.79,Aeydam,,0,0,0,,{\c&H00FFFF&}relief{\c&HFFFFFF&} yang bercerita
+Dialogue: 0,0:00:18.79,0:00:18.96,Aeydam,,0,0,0,,relief {\c&H00FFFF&}yang{\c&HFFFFFF&} bercerita
+Dialogue: 0,0:00:18.96,0:00:19.64,Aeydam,,0,0,0,,relief yang {\c&H00FFFF&}bercerita{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.64,0:00:20.15,Aeydam,,0,0,0,,{\c&H00FFFF&}seperti{\c&HFFFFFF&} buku raksasa
+Dialogue: 0,0:00:20.15,0:00:20.50,Aeydam,,0,0,0,,seperti {\c&H00FFFF&}buku{\c&HFFFFFF&} raksasa
+Dialogue: 0,0:00:20.50,0:00:21.01,Aeydam,,0,0,0,,seperti buku {\c&H00FFFF&}raksasa{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.01,0:00:21.35,Aeydam,,0,0,0,,{\c&H00FFFF&}dari{\c&HFFFFFF&} batu.
+Dialogue: 0,0:00:21.35,0:00:21.69,Aeydam,,0,0,0,,dari {\c&H00FFFF&}batu.{\c&HFFFFFF&}

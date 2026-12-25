@@ -1,0 +1,6 @@
+node_modules/
+frames/
+uji/
+*.mp4
+mix*.wav
+voice*.wav
